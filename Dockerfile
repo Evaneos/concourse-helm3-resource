@@ -33,6 +33,10 @@ RUN wget https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud
 # for details
 ENV USE_GKE_GCLOUD_AUTH_PLUGIN=True
 
+# client-go (helm, kubectl) en HTTP/2 fige le tunnel IAP vers le cluster sur une grosse réponse
+# ("http2: client connection lost"), HTTP/1.1 non. Toute valeur non vide désactive HTTP/2, "false" compris.
+ENV DISABLE_HTTP2=true
+
 RUN mkdir -p /usr/local/gcloud \
     && tar -C /usr/local/gcloud -xvzf /tmp/google-cloud-sdk.tar.gz \
     && /usr/local/gcloud/google-cloud-sdk/install.sh -q \
