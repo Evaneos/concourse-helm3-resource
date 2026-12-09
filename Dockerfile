@@ -33,6 +33,10 @@ RUN wget https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud
 # for details
 ENV USE_GKE_GCLOUD_AUTH_PLUGIN=True
 
+# client-go (helm, kubectl) over HTTP/1.1: over HTTP/2, a large read freezes the IAP tunnel to the clusters
+# (Evaneos/platform-feedback#226). Back to HTTP/2: source.env_vars DISABLE_HTTP2: "".
+ENV DISABLE_HTTP2=true
+
 RUN mkdir -p /usr/local/gcloud \
     && tar -C /usr/local/gcloud -xvzf /tmp/google-cloud-sdk.tar.gz \
     && /usr/local/gcloud/google-cloud-sdk/install.sh -q \

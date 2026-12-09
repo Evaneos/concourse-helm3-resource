@@ -60,6 +60,7 @@ resource_types:
 -   `tracing_enabled`: _Optional._ Enable extremely verbose tracing for this resource. Useful when developing the resource itself. May allow secrets to be displayed. (Default: false)
 -   `helm_setup_purge_all`: _Optional._ Uninstalls and purge every helm release. Use with extreme caution. (Default: false)
   - `env_vars`: _Optional._ A key/value pair of environment variables that will be set before running the helm command. This is useful for using different Helm storage options.
+    The image sets `DISABLE_HTTP2=true` (client-go over HTTP/1.1); set `DISABLE_HTTP2: ""` to go back to HTTP/2.
 
 ## Source options for Google Cloud
 
